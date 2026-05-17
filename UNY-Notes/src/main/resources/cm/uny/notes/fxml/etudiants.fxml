@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cm.uny.notes.controller.EtudiantsController"
+            styleClass="root-dashboard" prefWidth="1040" prefHeight="800">
+
+    <top>
+        <VBox styleClass="entete-vue" spacing="16">
+            <padding><Insets top="24" right="32" bottom="16" left="32"/></padding>
+            <Label text="Gestion des Étudiants" styleClass="titre-page"/>
+            <Label text="Inscriptions, modifications et exportations" styleClass="sous-titre-page"/>
+
+            <!-- Barre d'outils -->
+            <HBox spacing="12" alignment="CENTER_LEFT">
+                <TextField fx:id="champRecherche" promptText="🔍  Rechercher par nom, prénom ou matricule..."
+                           styleClass="champ-recherche" prefWidth="360"/>
+                <ComboBox fx:id="cbFiliere" styleClass="combo-style" prefWidth="220"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button fx:id="btnImporterExcel" text="⬆ Importer Excel" styleClass="btn-secondaire"/>
+                <Button fx:id="btnExporterExcel" text="⬇ Exporter Excel" styleClass="btn-secondaire"/>
+                <Button fx:id="btnAjouter"       text="＋ Nouvel Étudiant" styleClass="btn-primaire"/>
+            </HBox>
+
+            <Label fx:id="lblTotal" text="Total : 0 étudiant(s)" styleClass="label-info"/>
+        </VBox>
+    </top>
+
+    <center>
+        <TableView fx:id="tableEtudiants" styleClass="tableau-data">
+            <padding><Insets left="32" right="32" bottom="24"/></padding>
+            <columns>
+                <TableColumn fx:id="colMatricule" text="Matricule"  prefWidth="100"/>
+                <TableColumn fx:id="colNom"       text="Nom"        prefWidth="130"/>
+                <TableColumn fx:id="colPrenom"    text="Prénom"     prefWidth="130"/>
+                <TableColumn fx:id="colIdentifiant" text="Identifiant" prefWidth="110"/>
+                <TableColumn fx:id="colFiliere"   text="Filière"    prefWidth="180"/>
+                <TableColumn fx:id="colAnnee"     text="Année"      prefWidth="60"/>
+                <TableColumn fx:id="colEmail"     text="Email"      prefWidth="170"/>
+                <TableColumn fx:id="colActions"   text="Actions"    prefWidth="180"/>
+            </columns>
+            <placeholder>
+                <Label text="Aucun étudiant trouvé. Cliquez sur '＋ Nouvel Étudiant' pour commencer."
+                       styleClass="texte-vide"/>
+            </placeholder>
+        </TableView>
+    </center>
+
+</BorderPane>

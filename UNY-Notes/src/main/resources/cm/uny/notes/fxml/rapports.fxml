@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cm.uny.notes.controller.RapportsController"
+            styleClass="root-dashboard" prefWidth="1040" prefHeight="800">
+
+    <top>
+        <VBox styleClass="entete-vue" spacing="16">
+            <padding><Insets top="24" right="32" bottom="16" left="32"/></padding>
+            <Label text="Rapports &amp; Bulletins" styleClass="titre-page"/>
+            <Label text="Génération des bulletins de notes au format PDF" styleClass="sous-titre-page"/>
+
+            <!-- Filtres de sélection -->
+            <HBox spacing="12" alignment="CENTER_LEFT">
+                <ComboBox fx:id="cbEtudiant"  styleClass="combo-style" prefWidth="280" promptText="Sélectionner un étudiant"/>
+                <ComboBox fx:id="cbSemestre"  styleClass="combo-style" prefWidth="180" promptText="Semestre"/>
+                <ComboBox fx:id="cbFiliere"   styleClass="combo-style" prefWidth="200" promptText="Filière (lot)"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button fx:id="btnGenererBulletin"   text="📄 Bulletin PDF"       styleClass="btn-primaire"/>
+                <Button fx:id="btnGenererPromotion"  text="📦 Toute la Promotion" styleClass="btn-secondaire"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <HBox spacing="24">
+            <padding><Insets top="16" right="32" bottom="24" left="32"/></padding>
+
+            <!-- ── Aperçu du relevé étudiant ─────── -->
+            <VBox styleClass="panneau-apercu" spacing="16" prefWidth="320" HBox.hgrow="NEVER">
+                <padding><Insets top="24" right="20" bottom="24" left="20"/></padding>
+                <Label text="Aperçu du relevé" styleClass="titre-section"/>
+                <Separator/>
+
+                <VBox spacing="8">
+                    <Label fx:id="lblNomEtudiant" text="–" styleClass="apercu-nom"/>
+                    <Label fx:id="lblMatricule"   text="Matricule : –" styleClass="apercu-info"/>
+                    <Label fx:id="lblFiliere"     text="Filière : –"   styleClass="apercu-info"/>
+                </VBox>
+
+                <Separator/>
+
+                <VBox spacing="12" alignment="CENTER">
+                    <Label text="Moyenne générale" styleClass="label-champ"/>
+                    <Label fx:id="lblMoyenne" text="– / 20" styleClass="apercu-moyenne"/>
+                    <Label fx:id="lblMention" text="–"      styleClass="apercu-mention"/>
+                    <Label fx:id="lblDecision" text="–"     styleClass="apercu-decision"/>
+                </VBox>
+            </VBox>
+
+            <!-- ── Tableau d'aperçu des notes ────── -->
+            <VBox HBox.hgrow="ALWAYS" spacing="12">
+                <Label text="Détail des notes" styleClass="titre-section"/>
+                <TableView fx:id="tableApercu" styleClass="tableau-data" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colMatiere" text="Matière"     prefWidth="220"/>
+                        <TableColumn fx:id="colCC"      text="CC (/20)"    prefWidth="90"  style="-fx-alignment: CENTER;"/>
+                        <TableColumn fx:id="colExamen"  text="Exam (/20)"  prefWidth="90"  style="-fx-alignment: CENTER;"/>
+                        <TableColumn fx:id="colFinale"  text="Finale"      prefWidth="90"  style="-fx-alignment: CENTER;"/>
+                        <TableColumn fx:id="colMention" text="Mention"     prefWidth="110" style="-fx-alignment: CENTER;"/>
+                    </columns>
+                    <placeholder>
+                        <Label text="Sélectionnez un étudiant pour voir ses notes." styleClass="texte-vide"/>
+                    </placeholder>
+                </TableView>
+            </VBox>
+
+        </HBox>
+    </center>
+
+</BorderPane>

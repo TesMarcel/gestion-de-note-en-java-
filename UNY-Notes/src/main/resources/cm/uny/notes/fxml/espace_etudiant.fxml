@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cm.uny.notes.controller.EspaceEtudiantController"
+            styleClass="root-dashboard" prefWidth="1040" prefHeight="800">
+
+    <top>
+        <VBox styleClass="entete-vue" spacing="16">
+            <padding><Insets top="24" right="32" bottom="16" left="32"/></padding>
+            <HBox alignment="CENTER_LEFT" spacing="16">
+                <VBox spacing="4" HBox.hgrow="ALWAYS">
+                    <Label text="Mon Espace Étudiant" styleClass="titre-page"/>
+                    <Label fx:id="lblInfosEtudiant" text="Chargement des informations..." styleClass="sous-titre-page"/>
+                </VBox>
+                <Button fx:id="btnTelechargerReleve" text="⬇ Télécharger mon Relevé" styleClass="btn-primaire"/>
+            </HBox>
+            
+            <HBox spacing="20">
+                <!-- Carte 1 -->
+                <VBox styleClass="carte-stat carte-verte" HBox.hgrow="ALWAYS" spacing="8">
+                    <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+                    <Label fx:id="lblMoyenneSemestre" text="0.00 / 20" styleClass="carte-valeur"/>
+                    <Label text="Moyenne"  styleClass="carte-label"/>
+                </VBox>
+
+                <!-- Carte 2 -->
+                <VBox styleClass="carte-stat carte-bleue" HBox.hgrow="ALWAYS" spacing="8">
+                    <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+                    <Label fx:id="lblStatut" text="-" styleClass="carte-valeur"/>
+                    <Label text="Statut"   styleClass="carte-label"/>
+                </VBox>
+            </HBox>
+
+            <HBox spacing="12" alignment="CENTER_LEFT" style="-fx-padding: 10 0 0 0;">
+                <Label text="Filtrer par semestre :" styleClass="label-info"/>
+                <ComboBox fx:id="cbSemestre" styleClass="combo-style" prefWidth="250"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <TableView fx:id="tableNotes" styleClass="tableau-data">
+            <padding><Insets left="32" right="32" bottom="24"/></padding>
+            <columns>
+                <TableColumn fx:id="colMatiere"   text="Matière"       prefWidth="300"/>
+                <TableColumn fx:id="colNoteCC"    text="Note CC"       prefWidth="100"/>
+                <TableColumn fx:id="colNoteExam"  text="Note Examen"   prefWidth="110"/>
+                <TableColumn fx:id="colNoteFinale" text="Note Finale"  prefWidth="110"/>
+                <TableColumn fx:id="colMention"   text="Mention"       prefWidth="150"/>
+            </columns>
+            <placeholder>
+                <Label text="Aucune note disponible pour ce semestre." styleClass="texte-vide"/>
+            </placeholder>
+        </TableView>
+    </center>
+
+</BorderPane>

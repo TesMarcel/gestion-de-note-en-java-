@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cm.uny.notes.controller.EnseignantsController"
+            styleClass="root-dashboard" prefWidth="1040" prefHeight="800">
+
+    <top>
+        <VBox styleClass="entete-vue" spacing="16">
+            <padding><Insets top="24" right="32" bottom="16" left="32"/></padding>
+            <Label text="Gestion des Enseignants" styleClass="titre-page"/>
+            <Label text="Contrôle des accès et spécialités du corps professoral" styleClass="sous-titre-page"/>
+
+            <!-- Barre d'outils -->
+            <HBox spacing="12" alignment="CENTER_LEFT">
+                <TextField fx:id="champRecherche" promptText="🔍  Rechercher par nom ou matricule..."
+                           styleClass="champ-recherche" prefWidth="360"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button fx:id="btnAjouter" text="＋ Nouvel Enseignant" styleClass="btn-primaire"/>
+            </HBox>
+
+            <Label fx:id="lblTotal" text="Total : 0 enseignant(s)" styleClass="label-info"/>
+        </VBox>
+    </top>
+
+    <center>
+        <TableView fx:id="tableEnseignants" styleClass="tableau-data">
+            <padding><Insets left="32" right="32" bottom="24"/></padding>
+            <columns>
+                <TableColumn fx:id="colNom"       text="Nom Complet" prefWidth="180"/>
+                <TableColumn fx:id="colIdentifiant" text="Identifiant" prefWidth="110"/>
+                <TableColumn fx:id="colMatricule" text="Matricule"   prefWidth="100"/>
+                <TableColumn fx:id="colGrade"     text="Grade"       prefWidth="150"/>
+                <TableColumn fx:id="colSpecialite" text="Spécialité"  prefWidth="150"/>
+                <TableColumn fx:id="colMatieres"   text="Matières assignées" prefWidth="250"/>
+                <TableColumn fx:id="colBureau"    text="Bureau"      prefWidth="80"/>
+                <TableColumn fx:id="colStatut"    text="Statut"      prefWidth="60"/>
+            </columns>
+            <placeholder>
+                <Label text="Aucun enseignant trouvé." styleClass="texte-vide"/>
+            </placeholder>
+        </TableView>
+    </center>
+
+</BorderPane>

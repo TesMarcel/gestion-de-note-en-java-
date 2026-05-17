@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cm.uny.notes.controller.ParametresController"
+            styleClass="root-dashboard" prefWidth="1040" prefHeight="800">
+
+    <top>
+        <VBox styleClass="entete-vue" spacing="16">
+            <padding><Insets top="24" right="32" bottom="16" left="32"/></padding>
+            <Label text="Paramètres du Système" styleClass="titre-page"/>
+            <Label text="Gestion de votre compte et sécurité" styleClass="sous-titre-page"/>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="40" alignment="TOP_LEFT">
+            <padding><Insets top="40" right="40" bottom="40" left="40"/></padding>
+
+            <!-- Section Infos Profil -->
+            <VBox spacing="16" styleClass="carte-blanche">
+                <padding><Insets top="24" right="32" bottom="24" left="32"/></padding>
+                <Label text="Informations du compte" styleClass="titre-section"/>
+                <Label fx:id="lblUtilisateurActuel" text="Utilisateur Inconnu" styleClass="texte-important"/>
+                <Label fx:id="lblRole" text="Rôle : Inconnu" styleClass="texte-secondaire"/>
+            </VBox>
+
+            <!-- Section Sécurité -->
+            <VBox spacing="16" styleClass="carte-blanche" maxWidth="500">
+                <padding><Insets top="24" right="32" bottom="24" left="32"/></padding>
+                <Label text="Sécurité - Mot de Passe" styleClass="titre-section"/>
+
+                <VBox spacing="8">
+                    <Label text="Ancien mot de passe"/>
+                    <PasswordField fx:id="champAncienMdp" styleClass="champ-texte" promptText="Saisissez le mot de passe actuel"/>
+                </VBox>
+
+                <VBox spacing="8">
+                    <Label text="Nouveau mot de passe"/>
+                    <PasswordField fx:id="champNouveauMdp" styleClass="champ-texte" promptText="Nouveau mot de passe"/>
+                </VBox>
+
+                <VBox spacing="8">
+                    <Label text="Confirmer le nouveau mot de passe"/>
+                    <PasswordField fx:id="champConfirmerMdp" styleClass="champ-texte" promptText="Répétez le nouveau mot de passe"/>
+                </VBox>
+
+                <Button fx:id="btnChangerMdp" text="✓ Mettre à jour le mot de passe" styleClass="btn-primaire">
+                    <VBox.margin><Insets top="16"/></VBox.margin>
+                </Button>
+            </VBox>
+
+        </VBox>
+    </center>
+
+</BorderPane>

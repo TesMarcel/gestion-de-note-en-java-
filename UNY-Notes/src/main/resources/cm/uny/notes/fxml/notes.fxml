@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cm.uny.notes.controller.NotesController"
+            styleClass="root-dashboard" prefWidth="1040" prefHeight="800">
+
+    <top>
+        <VBox styleClass="entete-vue" spacing="16">
+            <padding><Insets top="24" right="32" bottom="16" left="32"/></padding>
+            <Label text="Gestion des Notes" styleClass="titre-page"/>
+            <Label text="Saisie et consultation des notes par filière, semestre et matière" styleClass="sous-titre-page"/>
+
+            <!-- Filtres -->
+            <HBox spacing="12" alignment="CENTER_LEFT">
+                <TextField fx:id="champRecherche" promptText="🔍  Rechercher un étudiant..."
+                           styleClass="champ-recherche" prefWidth="260"/>
+                <ComboBox fx:id="cbFiliere"  styleClass="combo-style" prefWidth="180" promptText="Filière"/>
+                <ComboBox fx:id="cbSemestre" styleClass="combo-style" prefWidth="160" promptText="Semestre"/>
+                <ComboBox fx:id="cbMatiere"  styleClass="combo-style" prefWidth="200" promptText="Matière"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button fx:id="btnExporterExcel" text="⬇ Excel" styleClass="btn-secondaire"/>
+                <Button fx:id="btnExporterPDF" text="📄 PDF" styleClass="btn-secondaire"/>
+                <Button fx:id="btnSauvegarder"   text="💾 Sauvegarder" styleClass="btn-primaire"/>
+            </HBox>
+
+            <!-- Statistiques rapides -->
+            <HBox spacing="24">
+                <Label fx:id="lblTotalNotes"  text="Total : 0 note(s)"      styleClass="label-info"/>
+                <Label fx:id="lblMoyenneClasse" text="Moy. classe : –/20"  styleClass="label-info-accent"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <TableView fx:id="tableNotes" styleClass="tableau-data" editable="true">
+            <padding><Insets left="32" right="32" bottom="24"/></padding>
+            <columns>
+                <TableColumn fx:id="colMatricule" text="Matricule"   prefWidth="110"/>
+                <TableColumn fx:id="colEtudiant"  text="Étudiant"    prefWidth="180"/>
+                <TableColumn fx:id="colMatiere"   text="Matière"     prefWidth="200"/>
+                <TableColumn fx:id="colCC"        text="CC (/20)"    prefWidth="75"  style="-fx-alignment: CENTER;"/>
+                <TableColumn fx:id="colTP"        text="TP (/20)"    prefWidth="75"  style="-fx-alignment: CENTER;"/>
+                <TableColumn fx:id="colExamen"    text="Exam (/20)"  prefWidth="85"  style="-fx-alignment: CENTER;"/>
+                <TableColumn fx:id="colRattrapage" text="Rattrap."    prefWidth="85"  style="-fx-alignment: CENTER;"/>
+                <TableColumn fx:id="colFinale"    text="Finale"      prefWidth="80"  style="-fx-alignment: CENTER;"/>
+                <TableColumn fx:id="colMention"   text="Mention"     prefWidth="110" style="-fx-alignment: CENTER;"/>
+            </columns>
+            <placeholder>
+                <Label text="Sélectionnez une filière, un semestre et une matière pour afficher les notes."
+                       styleClass="texte-vide"/>
+            </placeholder>
+        </TableView>
+    </center>
+
+</BorderPane>

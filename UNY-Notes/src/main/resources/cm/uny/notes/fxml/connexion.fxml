@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.*?>
+
+<HBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cm.uny.notes.controller.ConnexionController"
+      styleClass="root-connexion"
+      prefWidth="1280" prefHeight="800">
+
+    <!-- ── Panneau gauche décoratif ──────────────────────────── -->
+    <VBox styleClass="panneau-gauche" alignment="CENTER" prefWidth="600">
+        <VBox alignment="CENTER" spacing="20">
+            <!-- Logo UY1 (texte stylé) -->
+            <Label text="UNY" styleClass="logo-principal"/>
+            <Label text="NOTES" styleClass="logo-secondaire"/>
+            <Label text="Université de Yaoundé I" styleClass="label-universite"/>
+            <Label text="Système de Gestion des Notes" styleClass="label-slogan"/>
+        </VBox>
+
+        <!-- Formes décoratives en bas -->
+        <Region VBox.vgrow="ALWAYS"/>
+        <VBox styleClass="decorations-bas" alignment="BOTTOM_CENTER" spacing="8">
+            <Label text="✦  Moderne  ·  Fiable  ·  Efficace  ✦" styleClass="label-decos"/>
+        </VBox>
+    </VBox>
+
+    <!-- ── Panneau droit : formulaire de connexion ───────────── -->
+    <VBox fx:id="panneauFormulaire" styleClass="panneau-droit"
+          alignment="CENTER" spacing="24" prefWidth="680">
+        <padding><Insets top="60" right="80" bottom="60" left="80"/></padding>
+
+        <!-- Titre du formulaire -->
+        <VBox spacing="6" alignment="CENTER">
+            <Label fx:id="lblTitre"      text="Bienvenue" styleClass="titre-connexion"/>
+            <Label fx:id="lblSousTitre"  text="Connectez-vous à votre espace" styleClass="sous-titre-connexion"/>
+        </VBox>
+
+        <!-- Message d'erreur -->
+        <Label fx:id="lblErreur" styleClass="label-erreur" text="" wrapText="true"/>
+
+        <!-- Sélecteur de rôle -->
+        <VBox spacing="6">
+            <Label text="Espace" styleClass="label-champ"/>
+            <ComboBox fx:id="cbRole" styleClass="combo-style" maxWidth="Infinity"/>
+        </VBox>
+
+        <!-- Champ nom d'utilisateur -->
+        <VBox spacing="6">
+            <Label text="Identifiant" styleClass="label-champ"/>
+            <TextField fx:id="champNomUtilisateur" promptText="Entrez votre identifiant"
+                       styleClass="champ-texte"/>
+        </VBox>
+
+        <!-- Champ mot de passe -->
+        <VBox spacing="6">
+            <Label text="Mot de passe" styleClass="label-champ"/>
+            <PasswordField fx:id="champMotDePasse" promptText="••••••••"
+                           styleClass="champ-texte"/>
+        </VBox>
+
+        <!-- Bouton connexion -->
+        <Button fx:id="btnConnexion" text="Se Connecter"
+                styleClass="btn-connexion" maxWidth="Infinity"
+                prefHeight="48"/>
+
+        <Region minHeight="10"/>
+
+        <!-- Pied de page -->
+        <Label text="UNY-Notes v1.0  –  Tous droits réservés © 2025"
+               styleClass="label-version"/>
+    </VBox>
+
+</HBox>
